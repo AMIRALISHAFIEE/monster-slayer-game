@@ -1,0 +1,302 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Jost", sans-serif;
+  background: #f0f8ff;
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  background-color: #4a90e2;
+  color: white;
+  text-align: center;
+  margin-bottom: 2rem;
+  border-radius: 0 0 15px 15px;
+}
+
+section {
+  width: 95%;
+  max-width: 40rem;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+  section {
+    width: 90%;
+    padding: 2rem;
+  }
+}
+
+.healthbar {
+  width: 100%;
+  height: 40px;
+  border: 2px solid #e74c3c;
+  margin: 1rem 0;
+  background: #ffebee;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+  .healthbar {
+    height: 50px;
+    border: 3px solid #e74c3c;
+    border-radius: 25px;
+  }
+}
+
+.healthbar__value {
+  background-color: #2ecc71;
+  width: 100%;
+  height: 100%;
+  transition: width 0.3s ease;
+  border-radius: 18px;
+}
+
+@media (min-width: 768px) {
+  .healthbar__value {
+    border-radius: 22px;
+  }
+}
+
+.container {
+  text-align: center;
+  padding: 1rem;
+  margin: 1rem auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 1.5rem;
+  }
+}
+
+#monster h2,
+#player h2 {
+  margin: 0.5rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+  #monster h2,
+  #player h2 {
+    font-size: 1.5rem;
+  }
+}
+
+#controls {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  #controls {
+    flex-direction: row;
+    gap: 1rem;
+  }
+}
+
+button {
+  font: inherit;
+  font-weight: bold;
+  border: none;
+  background-color: #3498db;
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 20px;
+  margin: 0.25rem;
+  width: 100%;
+  max-width: 12rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  button {
+    padding: 1rem 2rem;
+    border-radius: 25px;
+    margin: 0.5rem;
+    width: 12rem;
+    font-size: 1rem;
+  }
+}
+
+button:focus {
+  outline: none;
+}
+
+button:hover,
+button:active {
+  background-color: #2980b9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+button:disabled {
+  background-color: #bdc3c7;
+  box-shadow: none;
+  color: #7f8c8d;
+  cursor: not-allowed;
+  transform: none;
+}
+
+#log ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 0.8rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  max-height: 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3498db #f1f1f1;
+}
+
+/* Webkit scrollbar styling for Chrome/Safari */
+#log ul::-webkit-scrollbar {
+  width: 8px;
+}
+
+#log ul::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+#log ul::-webkit-scrollbar-thumb {
+  background: #3498db;
+  border-radius: 4px;
+}
+
+#log ul::-webkit-scrollbar-thumb:hover {
+  background: #2980b9;
+}
+
+#log li {
+  margin: 0.5rem 0;
+  padding: 0.4rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+#log li:hover {
+  background: rgba(52, 152, 219, 0.1);
+  transform: translateX(3px);
+}
+
+@media (min-width: 768px) {
+  #log ul {
+    padding: 1rem;
+    max-height: 400px;
+  }
+  
+  #log li {
+    margin: 0.75rem 0;
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+  
+  #log li:hover {
+    transform: translateX(5px);
+  }
+}
+
+.Player {
+  color: #3498db;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(52, 152, 219, 0.2);
+}
+
+.Monster {
+  color: #e74c3c;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(231, 76, 60, 0.2);
+}
+
+.attack {
+  color: #c0392b;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(192, 57, 43, 0.2);
+}
+
+.heal {
+  color: #27ae60;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(39, 174, 96, 0.2);
+}
+
+/* Extra small screens */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+  
+  header {
+    padding: 0.8rem;
+    font-size: 1.2rem;
+  }
+  
+  section {
+    padding: 0.8rem;
+    margin: 0.5rem auto;
+  }
+  
+  .container {
+    padding: 0.8rem;
+    margin: 0.5rem auto;
+  }
+  
+  button {
+    padding: 0.7rem 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .healthbar {
+    height: 35px;
+    border: 2px solid #e74c3c;
+  }
+  
+  .healthbar__value {
+    border-radius: 15px;
+  }
+  
+  #monster h2,
+  #player h2 {
+    font-size: 1.1rem;
+  }
+  
+  #log ul {
+    max-height: 200px;
+  }
+}
